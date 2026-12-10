@@ -2,5 +2,8 @@ opencv-python-headless>=4.8,<5
 scikit-learn>=1.3,<2
 numpy>=1.24,<3
 joblib>=1.3,<2
+<<<<<<< HEAD
 streamlit>=1.40,<2
 pandas>=2,<4
+=======
+>>>>>>> 71e288cf32a458256ae861fbbf76527c22694957

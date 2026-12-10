@@ -51,6 +51,7 @@ def collect_features(directory):
     return np.asarray([features for path in paths for _, _, features in video_features(path)])
 
 
+<<<<<<< HEAD
 def fit_normal_model(normal, validation):
     model = IsolationForest(n_estimators=100, random_state=42, n_jobs=-1)
     model.fit(normal)
@@ -58,12 +59,20 @@ def fit_normal_model(normal, validation):
     return model, threshold
 
 
+=======
+>>>>>>> 71e288cf32a458256ae861fbbf76527c22694957
 def train(args):
     if args.train_dir.resolve() == args.validation_dir.resolve():
         raise ValueError("Eğitim ve doğrulama klasörleri ayrı olmalı.")
     normal = collect_features(args.train_dir)
     validation = collect_features(args.validation_dir)
+<<<<<<< HEAD
     model, threshold = fit_normal_model(normal, validation)
+=======
+    model = IsolationForest(n_estimators=100, random_state=42, n_jobs=-1)
+    model.fit(normal)
+    threshold = float(np.quantile(-model.score_samples(validation), 0.99))
+>>>>>>> 71e288cf32a458256ae861fbbf76527c22694957
     joblib.dump({"model": model, "threshold": threshold}, args.model)
     print(f"Eğitim: {len(normal)} kare | Doğrulama: {len(validation)} kare | Eşik: {threshold:.4f}")
 
